@@ -156,6 +156,7 @@ vim.keymap.set('n', '<Leader>ta', function() require('gtodo-md').add_or_edit_tas
 | `<Leader>thc` | `cancelled.md` (キャンセル履歴) をフローティング表示で開く |
 | `<Leader>ta` | 空行や他のバッファでは新規タスク追加。タスク行にいる場合はタスクの編集。 |
 | `<Leader>tq` | Queue ビューを開く（期限付きタスクを日付順に一覧表示） |
+| `<Leader>tk` | カンバンを開く（「[カンバン](#カンバン)」を参照） |
 | `<Leader>tT` | テンプレートを作成・編集する（「[テンプレートと定期タスク](#テンプレートと定期タスク)」を参照） |
 | `<Leader>tA` | テンプレートのタスクを `inbox.md` へ挿入する |
 | `<Leader>t/` | タグ（`+`）、コンテキスト（`@`）、完了状態（`[ ]` / `[x]`）でのAND検索 |
@@ -185,8 +186,24 @@ vim.keymap.set('n', '<Leader>ta', function() require('gtodo-md').add_or_edit_tas
 - `:GtodoSort` : `todo.md` を手動で期日順にソートします。
 - `:GtodoSearch` : タグやコンテキストでタスクをAND絞り込み検索します。
 - `:GtodoQueue` : Queue ビューを開きます。期限付き未完了タスクを「期限切れ / 今日〜7日後 / それ以降」のグループで一覧表示します。
+- `:GtodoKanban` : カンバンを開きます。
 - `:GtodoEditTemplate` / `:GtodoInsertTemplate` : テンプレートを作成・編集します / テンプレートのタスクを `inbox.md` へ挿入します。
 - `:GtodoArchiveTemplate` / `:GtodoRestoreTemplate` : テンプレートをアーカイブします（`templates/archive/` へ移します） / 元に戻します。
+- `:GtodoArchiveProject` / `:GtodoRestoreProject` : プロジェクトをアーカイブします / 元に戻します。プロジェクトファイルのフロントマターの `status:` を `archived` / `active` に書き換えるだけで、ファイルは動かしません。アーカイブしたプロジェクトは、プロジェクトの一覧に出なくなります。
+
+## カンバン
+
+`:GtodoKanban`（`<Leader>tk`）は、`todo.md` の `Someday`・`Next`・`Today`・`Waiting` と `done.md` を 5 つの列に並べて表示します。大きさは `kanban_ratio` で決まります。
+
+| キー | 動作 |
+| --- | --- |
+| `h` / `l` | 前 / 次の列へ |
+| `j` / `k` | 次 / 前のカードへ |
+| `d` / `n` / `w` / `s` | カードを `Today` / `Next` / `Waiting`（待ち先を尋ねます） / `Someday` へ移す |
+| `x` | カードの完了を切り替える |
+| `q` / `<Esc>` | カンバンを閉じる |
+
+カードの移動と完了は、バッファローカルキーマップと同じ操作で行うので、ファイルも同じように書き換わります。
 
 ## テンプレートと定期タスク
 

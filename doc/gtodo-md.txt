@@ -181,6 +181,9 @@ The following user commands are provided:
         Opens the Queue view, displaying uncompleted tasks grouped by their
         due dates (Overdue, Next 7 Days, Later).
 
+:GtodoKanban
+        Opens the Kanban view. See |gtodo-md-kanban|.
+
 :GtodoEditTemplate
         Edits a template, or creates a new one. See |gtodo-md-templates|.
 
@@ -191,6 +194,12 @@ The following user commands are provided:
 :GtodoRestoreTemplate
         Archives a template (moves it to `templates/archive/`) or restores
         it. An archived recurring template no longer adds tasks.
+
+:GtodoArchiveProject
+:GtodoRestoreProject
+        Archives a project or restores it, by setting `status:` in the
+        project file's front matter to `archived` or `active`. The file is
+        not moved. Archived projects are left out of the project lists.
 
 ==============================================================================
 4. Keymaps                                                 *gtodo-md-mappings*
@@ -207,6 +216,9 @@ Global keymaps (available in all buffers):~
 <Leader>ta  : Add/Edit task interactively (via UI prompts)
 <Leader>t/  : Search tasks (Tags, Contexts) using your picker
 <Leader>tq  : Open the Queue view (due dates grouped)
+<Leader>tk  : Open the Kanban view (|gtodo-md-kanban|)
+<Leader>tT  : Edit or create a template (|gtodo-md-templates|)
+<Leader>tA  : Insert the tasks of a template into `inbox.md`
 
 Buffer-local keymaps (available inside `todo.md` / `inbox.md` only):~
 
@@ -247,6 +259,18 @@ You can display task counts on your statusline: >lua
 Integration with `snacks.dashboard` and `alpha-nvim` is provided: >lua
     require('gtodo-md.integrations.dashboard').snacks_section()
 <
+
+*Kanban view*                                               *gtodo-md-kanban*
+|:GtodoKanban| shows the `Someday`, `Next`, `Today` and `Waiting` sections of
+`todo.md` and `done.md` as five columns. Its size follows `kanban_ratio`.
+    h / l       focus the previous / next column
+    j / k       move to the next / previous card
+    d n w s     move the card to Today / Next / Waiting (asks for
+                `wait:`) / Someday
+    x           toggle the card's completion
+    q / <Esc>   close the Kanban view
+Cards are moved and completed through the same operations as the
+buffer-local keymaps.
 
 *Templates and recurring tasks*                          *gtodo-md-templates*
 A template is a file `<data_dir>/templates/<name>.md` holding task lines to
