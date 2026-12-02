@@ -320,7 +320,11 @@ function M.request_move_task_to(task, current_section, target_section)
 	end
 
 	if target_section == config.sections.WAITING then
-		vim.ui.input({ prompt = "Waiting for (empty to skip/remove): ", default = task.wait or "" }, function(input)
+		vim.ui.input({
+			prompt = "Waiting for (empty to skip/remove): ",
+			default = task.wait or "",
+			completion = require("gtodo-md.ui.complete").WAIT,
+		}, function(input)
 			if input == nil then
 				return
 			end -- aborted
@@ -351,7 +355,11 @@ function M.move_current_task_to(target_section)
 	end
 
 	if target_section == config.sections.WAITING then
-		vim.ui.input({ prompt = "Waiting for (empty to skip/remove): ", default = task.wait or "" }, function(input)
+		vim.ui.input({
+			prompt = "Waiting for (empty to skip/remove): ",
+			default = task.wait or "",
+			completion = require("gtodo-md.ui.complete").WAIT,
+		}, function(input)
 			if input == nil then
 				return
 			end -- aborted

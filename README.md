@@ -169,6 +169,11 @@ If `use_default_keymaps = true`, the prefix is `<Leader>t`.
 > `wait:` belongs to tasks in the `Waiting` section. Moving a task to `Today` / `Next` / `Someday` removes its `wait:` tag.
 > Tasks in `Waiting` are never auto-promoted to `Today` when their due date arrives (auto-promotion applies to `Inbox` / `Next` / `Someday`).
 
+> [!TIP]
+> The prompts for `wait:` (`<Leader>tw`), the project of a split (`<Leader>tp`), the `{{project}}` / `{{context}}` of a
+> template and the search filter (used when no picker is installed) complete the values already in use with `<Tab>`.
+> This works both with the built-in prompt and with the snacks.nvim input.
+
 ## Commands
 - `:GtodoTodo` - Open `todo.md`
 - `:GtodoInbox` - Open `inbox.md`

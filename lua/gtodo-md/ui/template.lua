@@ -557,6 +557,7 @@ function M.insert_template()
 			vim.ui.input({
 				prompt = "Value for {{" .. name .. "}} (blank to omit): ",
 				default = defaults[name],
+				completion = require("gtodo-md.ui.complete").for_placeholder(name),
 			}, function(input)
 				if input == nil then
 					-- キャンセル(Esc)はbase_date入力時と同じく全体を中断する。
