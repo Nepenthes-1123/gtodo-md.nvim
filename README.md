@@ -148,6 +148,7 @@ If `use_default_keymaps = true`, the prefix is `<Leader>t`.
 | `<Leader>ta` | Normal | Add/Edit task interactively (via UI prompts) |
 | `<Leader>t/` | Normal | Search tasks (Tags, Contexts) using your picker |
 | `<Leader>tq` | Normal | Open the Queue view (due dates grouped) |
+| `<Leader>tk` | Normal | Open the Kanban view (see [Kanban view](#kanban-view)) |
 | `<Leader>tT` | Normal | Edit or create a template (see [Templates and recurring tasks](#templates-and-recurring-tasks)) |
 | `<Leader>tA` | Normal | Insert the tasks of a template into `inbox.md` |
 
@@ -176,8 +177,27 @@ If `use_default_keymaps = true`, the prefix is `<Leader>t`.
 - `:GtodoCancelled` - Open `cancelled.md`
 - `:GtodoSort` - Manually sort tasks by due date and priority
 - `:GtodoQueue` - Open Queue view
+- `:GtodoKanban` - Open the Kanban view
 - `:GtodoEditTemplate` / `:GtodoInsertTemplate` - Edit or create a template / insert its tasks into `inbox.md`
 - `:GtodoArchiveTemplate` / `:GtodoRestoreTemplate` - Archive a template (moves it to `templates/archive/`) / restore it
+- `:GtodoArchiveProject` / `:GtodoRestoreProject` - Archive a project / restore it. This sets `status:` in the project file's front
+  matter to `archived` / `active`; the file is not moved. Archived projects are left out of the project lists
+
+## Kanban view
+
+`:GtodoKanban` (`<Leader>tk`) shows the `Someday`, `Next`, `Today` and `Waiting` sections of `todo.md` and `done.md` as five
+columns side by side. Its size follows `kanban_ratio`.
+
+| Key | Action |
+| --- | --- |
+| `h` / `l` | Focus the previous / next column |
+| `j` / `k` | Move to the next / previous card |
+| `d` / `n` / `w` / `s` | Move the card to `Today` / `Next` / `Waiting` (asks for `wait:`) / `Someday` |
+| `x` | Toggle the card's completion |
+| `q` / `<Esc>` | Close the Kanban view |
+
+Cards are moved and completed through the same operations as the buffer-local keymaps, so the files are updated the
+same way.
 
 ## Templates and recurring tasks
 

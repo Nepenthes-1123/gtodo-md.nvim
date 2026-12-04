@@ -174,6 +174,9 @@ setup() を最優先にしているのは、プロジェクトごとに変えた
         Queue ビューを開きます。`due:` が設定された未完了タスクを
         「期限切れ / 今日〜7日後 / それ以降」のグループで一覧表示します。
 
+:GtodoKanban
+        カンバンを開きます。|gtodo-md-kanban| を参照。
+
 :GtodoEditTemplate
         テンプレートを編集します。新しく作ることもできます。
         |gtodo-md-templates| を参照。
@@ -185,6 +188,13 @@ setup() を最優先にしているのは、プロジェクトごとに変えた
 :GtodoRestoreTemplate
         テンプレートをアーカイブします（`templates/archive/` へ移します）。
         元に戻すこともできます。アーカイブした定期タスクは足さなくなります。
+
+:GtodoArchiveProject
+:GtodoRestoreProject
+        プロジェクトをアーカイブします。元に戻すこともできます。
+        プロジェクトファイルのフロントマターの `status:` を `archived` /
+        `active` に書き換えるだけで、ファイルは動かしません。アーカイブした
+        プロジェクトは、プロジェクトの一覧に出なくなります。
 
 ==============================================================================
 4. キーマップ                                                *gtodo-md-mappings*
@@ -201,6 +211,9 @@ setup() を最優先にしているのは、プロジェクトごとに変えた
 <Leader>thc     `cancelled.md` (キャンセル履歴) をフローティング表示で開く
 <Leader>ta      タスクの追加または編集 (タスク行で押すと編集、それ以外は新規追加)
 <Leader>tq      Queue ビューを開く（期限付きタスクを日付順に一覧表示）
+<Leader>tk      カンバンを開く (|gtodo-md-kanban|)
+<Leader>tT      テンプレートを作成・編集する (|gtodo-md-templates|)
+<Leader>tA      テンプレートのタスクを `inbox.md` へ挿入する
 <Leader>t/      タスクのAND絞り込み検索の実行
 
 バッファローカルキーマップ (`todo.md` / `inbox.md` バッファ内でのみ有効):
@@ -221,6 +234,18 @@ setup() を最優先にしているのは、プロジェクトごとに変えた
 
 |gtodo-md.nvim| は、操作の安全性と使い勝手を向上させるため、以下の特殊機能を備
 えています。
+
+カンバン:                                                   *gtodo-md-kanban*
+        |:GtodoKanban| は、`todo.md` の `Someday`・`Next`・`Today`・
+        `Waiting` と `done.md` を 5 つの列に並べて表示します。大きさは
+        `kanban_ratio` で決まります。
+            h / l       前 / 次の列へ
+            j / k       次 / 前のカードへ
+            d n w s     カードを Today / Next / Waiting (待ち先を尋ね
+                        ます) / Someday へ移す
+            x           カードの完了を切り替える
+            q / <Esc>   カンバンを閉じる
+        カードの移動と完了は、バッファローカルキーマップと同じ操作で行います。
 
 テンプレートと定期タスク:                                *gtodo-md-templates*
         テンプレートは、まとめて `inbox.md` へ足すタスク行を書いておくファイル
