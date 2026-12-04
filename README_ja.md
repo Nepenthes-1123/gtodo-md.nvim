@@ -178,6 +178,9 @@ vim.keymap.set('n', '<Leader>ta', function() require('gtodo-md').add_or_edit_tas
 > `wait:` は `Waiting` セクションに属するタスクの情報として扱われます。`Today` / `Next` / `Someday` へ移動すると `wait:` は削除されます。
 > また `Waiting` のタスクは、期日が来ても `Today` へ自動昇格しません（自動昇格の対象は `Inbox` / `Next` / `Someday` です）。
 
+> [!TIP]
+> 待ち先（`<Leader>tw`）・分割のプロジェクト（`<Leader>tp`）・テンプレートの `{{project}}` / `{{context}}`・検索（ピッカーが無いとき）の入力では、`<Tab>` で使われている値を補完できます。組み込みの入力欄でも snacks.nvim の入力欄でも使えます。
+
 ## コマンド
 - `:GtodoTodo` : `todo.md` をフローティング表示で開きます。
 - `:GtodoInbox` : `inbox.md` をフローティング表示で開きます。

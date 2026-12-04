@@ -105,7 +105,7 @@ function M.prompt_task(initial_task, callback)
 					end
 					table.insert(ctx_options, "[Skip]")
 
-					for _, c in ipairs({ "@15", "@30", "@60", "@long" }) do
+					for _, c in ipairs(require("gtodo-md.ui.complete").DEFAULT_CONTEXTS) do
 						if c ~= default_ctx_opt then
 							table.insert(ctx_options, c)
 						end

@@ -69,6 +69,7 @@ function M.search_tasks()
 	vim.ui.input({
 		prompt = "Search filter (e.g. +project @15 [ ]): ",
 		default = "",
+		completion = require("gtodo-md.ui.complete").SEARCH,
 	}, function(query)
 		if not query then
 			return

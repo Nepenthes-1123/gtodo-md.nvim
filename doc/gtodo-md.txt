@@ -240,6 +240,11 @@ Buffer-local keymaps (available inside `todo.md` / `inbox.md` only):~
 never auto-promoted to `Today` when their due date arrives; auto-promotion
 applies to `Inbox` / `Next` / `Someday` only.
 
+*Input completion*: The prompts for `wait:` (<Leader>tw), the project of a
+split (<Leader>tp), the `{{project}}` / `{{context}}` of a template and the
+search filter (used when no picker is installed) complete the values already
+in use with <Tab>.
+
 *Picker Actions*:
 When using `:GtodoSearch` with Snacks, Telescope, or fzf-lua:
 - `<Tab>`  : Multi-select tasks.

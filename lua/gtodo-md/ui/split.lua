@@ -600,7 +600,11 @@ function M.split_current_task()
 	local entry, existing_tag
 	entry, parent_line, existing_tag = acquire_split_entry(source_buf, row, parent_line)
 
-	vim.ui.input({ prompt = "Project tag (empty for plain split): ", default = existing_tag or "" }, function(input_tag)
+	vim.ui.input({
+		prompt = "Project tag (empty for plain split): ",
+		default = existing_tag or "",
+		completion = require("gtodo-md.ui.complete").PROJECT,
+	}, function(input_tag)
 		if input_tag == nil then
 			release_entry(source_buf, entry)
 			return
